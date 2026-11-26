@@ -23,3 +23,15 @@ def get_field(line, name):
     return line[start:end]
 
 
+def get_status(line):
+    return line.split()[1]
+
+
+def count_status(status):
+    count = 0
+    for line in LOG.splitlines():
+        if get_status(line) == status:
+            count = count + 1
+    return count
+
+
