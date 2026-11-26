@@ -1,0 +1,25 @@
+# log_analyzer.py
+ALERT_LIMIT = 3
+LOG = """09:01 OK user=sara ip=192.0.2.5
+09:02 FAILED user=admin ip=192.0.2.7
+09:02 FAILED user=admin ip=192.0.2.7
+09:03 FAILED user=root ip=192.0.2.7
+09:04 OK user=omar ip=198.51.100.4
+09:06 FAILED user=Sara ip=203.0.113.9
+09:07 FAILED user=test ip=192.0.2.7
+09:09 OK user=admin ip=192.0.2.5
+09:12 FAILED user=guest ip=203.0.113.9
+09:15 OK user=lina ip=198.51.100.8"""
+
+def get_field(line, name):
+    key = name + "="
+    start = line.find(key)
+    if start == -1:
+        return ""
+    start = start + len(key)
+    end = line.find(" ", start)
+    if end == -1:
+        return line[start:]
+    return line[start:end]
+
+
